@@ -1,0 +1,2562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>stev & Spice - Restaurant Page</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Satoshi:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #E8470A;
+      --brand-light: #FF6B35;
+      --brand-dark: #C03A06;
+      --gold: #F5A623;
+      --gold-light: #FFC85A;
+      --bg: #0D0C0A;
+      --bg2: #141210;
+      --bg3: #1C1916;
+      --bg4: #242018;
+      --surface: #1E1B17;
+      --surface2: #28231D;
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(255, 255, 255, 0.12);
+      --text: #F2EDE8;
+      --text2: #B8AFA6;
+      --text3: #7A7068;
+      --green: #2ECC71;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+      --shadow-brand: 0 8px 30px rgba(232, 71, 10, 0.3);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Satoshi', sans-serif;
+      background:var(--bg4);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--brand);
+      border-radius: 3px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      background: rgba(13, 12, 10, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text2);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 100px;
+      border: 1px solid var(--border2);
+      background: var(--surface);
+      transition: all 0.2s;
+    }
+
+    .nav-back:hover {
+      color: var(--text);
+      border-color: var(--brand);
+      background: var(--surface2);
+    }
+
+    .nav-back svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span {
+      color: var(--brand);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: none;
+      font-family: 'Satoshi', sans-serif;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text2);
+      border: 1px solid var(--border2);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: var(--shadow-brand);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-light);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #000;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: 64px;
+      position: relative;
+      height: 460px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2A1A0E 0%, #3D1E08 40%, #1A0E05 100%);
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(232, 71, 10, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(245, 166, 35, 0.1) 0%, transparent 40%);
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&q=80') center/cover no-repeat;
+      opacity: 0.25;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bg) 0%, rgba(13, 12, 10, 0.6) 50%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 48px;
+    }
+
+    .hero-breadcrumb {
+      position: absolute;
+      top: 32px;
+      left: 48px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text3);
+    }
+
+    .hero-breadcrumb span {
+      color: var(--text2);
+    }
+
+    .hero-breadcrumb .sep {
+      color: var(--text3);
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tag {
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .tag-open {
+      background: rgba(46, 204, 113, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+
+    .tag-cuisine {
+      background: rgba(232, 71, 10, 0.15);
+      color: var(--brand-light);
+      border: 1px solid rgba(232, 71, 10, 0.3);
+    }
+
+    .tag-featured {
+      background: rgba(245, 166, 35, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 166, 35, 0.3);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .hero-title em {
+      color: var(--brand-light);
+      font-style: italic;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text2);
+    }
+
+    .hero-meta-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--brand);
+    }
+
+    .hero-meta-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-meta-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border2);
+    }
+
+    .rating-stars {
+      display: flex;
+      gap: 3px;
+    }
+
+    .star {
+      width: 14px;
+      height: 14px;
+      color: var(--gold);
+      fill: var(--gold);
+    }
+
+    .star-empty {
+      color: var(--text3);
+      fill: none;
+      stroke: var(--text3);
+    }
+
+    .hero-actions {
+      position: absolute;
+      top: 32px;
+      right: 48px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border2);
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text2);
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--text);
+      transform: scale(1.08);
+    }
+
+    .action-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .liked .heart-icon {
+      color: #FF4757;
+      fill: #FF4757;
+    }
+
+    /* ── QUICK INFO STRIP ── */
+    .info-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      overflow-x: auto;
+    }
+
+    .info-strip-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 28px;
+      white-space: nowrap;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .info-strip-item:last-child {
+      border-right: none;
+      margin-left: auto;
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(232, 71, 10, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-icon svg {
+      width: 20px;
+      height: 20px;
+      color: var(--brand);
+    }
+
+    .info-label {
+      font-size: 12px;
+      color: var(--text3);
+      font-weight: 500;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .info-value {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .info-value span {
+      color: var(--text2);
+      font-weight: 400;
+      font-size: 13px;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr 360px;
+      gap: 0;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0;
+      align-items: start;
+    }
+
+    /* ── STICKY MENU NAV ── */
+    .menu-nav {
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+      padding: 32px 24px;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+    }
+
+    .menu-nav-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 16px;
+    }
+
+    .menu-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text2);
+      border: 1px solid transparent;
+    }
+
+    .menu-nav-item:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+
+    .menu-nav-item.active {
+      background: rgba(232, 71, 10, 0.12);
+      color: var(--brand-light);
+      border-color: rgba(232, 71, 10, 0.25);
+    }
+
+    .menu-nav-item .count {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface2);
+      color: var(--text3);
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    .menu-nav-item.active .count {
+      background: rgba(232, 71, 10, 0.2);
+      color: var(--brand-light);
+    }
+
+    .nav-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    .promo-card {
+      margin-top: 24px;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(232, 71, 10, 0.15), rgba(245, 166, 35, 0.1));
+      border: 1px solid rgba(232, 71, 10, 0.25);
+      border-radius: var(--radius);
+    }
+
+    .promo-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .promo-card-text {
+      font-size: 12px;
+      color: var(--text3);
+      line-height: 1.5;
+    }
+
+    .promo-code {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 13px;
+      color: var(--brand-light);
+      letter-spacing: 2px;
+      text-align: center;
+      border: 1px dashed rgba(232, 71, 10, 0.3);
+      cursor: pointer;
+    }
+
+    /* ── MENU CONTENT ── */
+    .menu-content {
+      padding: 40px 36px;
+      min-height: 100vh;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--brand);
+      border-radius: 2px;
+    }
+
+    .section-count {
+      font-size: 13px;
+      color: var(--text3);
+      font-weight: 400;
+      margin-left: 8px;
+    }
+
+    /* Search Bar */
+    .menu-search {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 100px;
+      margin-bottom: 36px;
+      transition: border-color 0.2s;
+    }
+
+    .menu-search:focus-within {
+      border-color: var(--brand);
+    }
+
+    .menu-search svg {
+      width: 18px;
+      height: 18px;
+      color: var(--text3);
+      flex-shrink: 0;
+    }
+
+    .menu-search input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      font-family: 'Satoshi', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .menu-search input::placeholder {
+      color: var(--text3);
+    }
+
+    /* Diet Filter */
+    .diet-filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .diet-pill {
+      padding: 7px 18px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1.5px solid var(--border2);
+      background: transparent;
+      color: var(--text2);
+      font-family: 'Satoshi', sans-serif;
+    }
+
+    .diet-pill:hover {
+      border-color: var(--brand);
+      color: var(--text);
+    }
+
+    .diet-pill.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    /* Menu Section */
+    .menu-section {
+      margin-bottom: 48px;
+    }
+
+    .menu-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* Food Item Row */
+    .food-item {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.2s;
+      border-radius: var(--radius-sm);
+      position: relative;
+    }
+
+    .food-item:hover {
+      background: rgba(255, 255, 255, 0.02);
+      padding-left: 12px;
+      padding-right: 12px;
+      margin: 0 -12px;
+    }
+
+    .food-item:last-child {
+      border-bottom: none;
+    }
+
+    .food-info {
+      flex: 1;
+    }
+
+    .food-name-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .food-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .veg-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      border: 1.5px solid;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .veg-dot.veg {
+      border-color: var(--green);
+    }
+
+    .veg-dot.veg::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .veg-dot.non-veg {
+      border-color: #E74C3C;
+    }
+
+    .veg-dot.non-veg::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E74C3C;
+    }
+
+    .food-badge {
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .badge-bestseller {
+      background: rgba(245, 166, 35, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 166, 35, 0.3);
+    }
+
+    .badge-new {
+      background: rgba(46, 204, 113, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(46, 204, 113, 0.25);
+    }
+
+    .badge-hot {
+      background: rgba(232, 71, 10, 0.12);
+      color: var(--brand-light);
+      border: 1px solid rgba(232, 71, 10, 0.25);
+    }
+
+    .food-desc {
+      font-size: 13px;
+      color: var(--text3);
+      line-height: 1.6;
+      margin-bottom: 12px;
+      max-width: 480px;
+    }
+
+    .food-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .food-price {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .food-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--text3);
+    }
+
+    .food-rating svg {
+      width: 13px;
+      height: 13px;
+      color: var(--gold);
+      fill: var(--gold);
+    }
+
+    .food-time {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--text3);
+    }
+
+    .food-time svg {
+      width: 13px;
+      height: 13px;
+      color: var(--text3);
+    }
+
+    .food-img-wrap {
+      position: relative;
+      width: 120px;
+      height: 100px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .food-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .food-item:hover .food-img {
+      transform: scale(1.08);
+    }
+
+    .food-add-btn {
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg);
+      border: 1.5px solid var(--brand);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 18px;
+      border-radius: 100px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-family: 'Satoshi', sans-serif;
+    }
+
+    .food-add-btn:hover {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .food-qty-controls {
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: var(--brand);
+      border-radius: 100px;
+      overflow: hidden;
+      border: 1.5px solid var(--brand);
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Satoshi', sans-serif;
+      transition: background 0.15s;
+    }
+
+    .qty-btn:hover {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .qty-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* ── CART SIDEBAR ── */
+    .cart-sidebar {
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+      background: var(--bg2);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-header {
+      padding: 28px 28px 20px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .cart-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .cart-subtitle {
+      font-size: 13px;
+      color: var(--text3);
+    }
+
+    .cart-restaurant {
+      font-size: 13px;
+      color: var(--brand-light);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .cart-body {
+      flex: 1;
+      padding: 20px 28px;
+      overflow-y: auto;
+    }
+
+    .cart-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .cart-empty-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-empty-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--text3);
+    }
+
+    .cart-empty-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text2);
+    }
+
+    .cart-empty-sub {
+      font-size: 13px;
+      color: var(--text3);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1.5px solid;
+      flex-shrink: 0;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-item-dot.veg {
+      border-color: var(--green);
+    }
+
+    .cart-item-dot.veg::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .cart-item-dot.non-veg {
+      border-color: #E74C3C;
+    }
+
+    .cart-item-dot.non-veg::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #E74C3C;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .cart-item-price {
+      font-size: 13px;
+      color: var(--text3);
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-shrink: 0;
+    }
+
+    .cart-qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      font-family: 'Satoshi', sans-serif;
+    }
+
+    .cart-qty-btn:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+    }
+
+    .cart-qty-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .cart-item-total {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 50px;
+      text-align: right;
+    }
+
+    /* Promo Input */
+    .promo-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px dashed rgba(232, 71, 10, 0.3);
+      border-radius: var(--radius-sm);
+      margin: 16px 0;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .promo-input-wrap:hover {
+      border-color: var(--brand);
+    }
+
+    .promo-input-wrap svg {
+      width: 16px;
+      height: 16px;
+      color: var(--brand);
+    }
+
+    .promo-input-wrap span {
+      font-size: 13px;
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    /* Bill Summary */
+    .bill-summary {
+      padding: 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      margin-top: 8px;
+    }
+
+    .bill-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 14px;
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--text2);
+      margin-bottom: 10px;
+    }
+
+    .bill-row.total {
+      border-top: 1px solid var(--border2);
+      padding-top: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .bill-row.savings {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .bill-row.savings span:last-child::before {
+      content: '- ';
+    }
+
+    /* Checkout Button */
+    .cart-footer {
+      padding: 20px 28px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-light));
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Satoshi', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s;
+      box-shadow: var(--shadow-brand);
+    }
+
+    .checkout-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(232, 71, 10, 0.4);
+    }
+
+    .checkout-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .checkout-total {
+      font-size: 18px;
+    }
+
+    .checkout-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkout-arrow {
+      transition: transform 0.2s;
+    }
+
+    .checkout-btn:hover .checkout-arrow {
+      transform: translateX(4px);
+    }
+
+    /* ── TABS (Reviews / Photos / Info) ── */
+    .content-tabs {
+      padding: 0 36px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0;
+      margin: 0 -36px 0;
+    }
+
+    .content-tab {
+      padding: 16px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text3);
+      cursor: pointer;
+      transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .content-tab:hover {
+      color: var(--text2);
+    }
+
+    .content-tab.active {
+      color: var(--brand-light);
+      border-bottom-color: var(--brand);
+    }
+
+    /* Reviews Section */
+    .reviews-section {
+      padding: 32px 0;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .review-card:hover {
+      border-color: var(--border2);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .review-author {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .review-date {
+      font-size: 12px;
+      color: var(--text3);
+      margin-top: 2px;
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 10px;
+    }
+
+    .review-text {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.65;
+    }
+
+    .review-liked {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text3);
+      cursor: pointer;
+    }
+
+    .review-liked svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Info Section */
+    .info-section {
+      padding: 32px 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .info-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 14px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .hours-day {
+      color: var(--text2);
+    }
+
+    .hours-time {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hours-row.today .hours-day {
+      color: var(--brand-light);
+      font-weight: 600;
+    }
+
+    .hours-row.today .hours-time {
+      color: var(--brand-light);
+      font-weight: 700;
+    }
+
+    .amenity-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .amenity {
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface2);
+      color: var(--text2);
+      border: 1px solid var(--border);
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 12px 20px;
+      border-radius: 100px;
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      animation: toastIn 0.3s ease, toastOut 0.3s ease 2.4s forwards;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      pointer-events: all;
+    }
+
+    .toast.success {
+      border-color: rgba(46, 204, 113, 0.4);
+    }
+
+    .toast .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes toastOut {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 520px;
+      width: 90%;
+      transform: scale(0.92) translateY(20px);
+      transition: all 0.3s;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-overlay.open .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--brand-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      box-shadow: var(--shadow-brand);
+    }
+
+    .modal-icon svg {
+      width: 36px;
+      height: 36px;
+      color: #fff;
+    }
+
+    .modal h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .modal p {
+      text-align: center;
+      color: var(--text3);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .modal-order-id {
+      text-align: center;
+      font-family: monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brand-light);
+      letter-spacing: 3px;
+      margin-bottom: 24px;
+      padding: 14px;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-bar-wrap {
+      background: var(--surface2);
+      border-radius: 100px;
+      height: 6px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand), var(--gold));
+      border-radius: 100px;
+      animation: progress 3s ease forwards;
+    }
+
+    @keyframes progress {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    .modal-close {
+      width: 100%;
+      padding: 14px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Satoshi', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--brand-light);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1200px) {
+      .main-layout {
+        grid-template-columns: 0 1fr 320px;
+      }
+
+      .menu-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-sidebar {
+        position: fixed;
+        right: -100%;
+        top: 0;
+        bottom: 0;
+        width: 90%;
+        max-width: 380px;
+        z-index: 150;
+        transition: right 0.3s;
+        border: none;
+        border-left: 1px solid var(--border);
+      }
+
+      .cart-sidebar.open {
+        right: 0;
+      }
+
+      .hero-content {
+        padding: 32px 24px;
+      }
+
+      .hero-actions {
+        top: 20px;
+        right: 24px;
+      }
+
+      .hero-breadcrumb {
+        left: 24px;
+      }
+
+      .info-strip {
+        padding: 0 24px;
+      }
+
+      .menu-content {
+        padding: 24px 20px;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        padding: 0 20px;
+      }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-content>* {
+      animation: fadeSlideUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-tags {
+      animation-delay: 0.1s;
+    }
+
+    .hero-title {
+      animation-delay: 0.2s;
+    }
+
+    .hero-meta {
+      animation-delay: 0.3s;
+    }
+
+    .food-item {
+      animation: fadeSlideUp 0.4s ease forwards;
+      opacity: 0;
+    }
+
+    .food-item:nth-child(1) {
+      animation-delay: 0.05s;
+    }
+
+    .food-item:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .food-item:nth-child(3) {
+      animation-delay: 0.15s;
+    }
+
+    .food-item:nth-child(4) {
+      animation-delay: 0.2s;
+    }
+
+    .food-item:nth-child(5) {
+      animation-delay: 0.25s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-left">
+      <a class="nav-back" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Back
+      </a>
+      <span class="nav-logo">stev<span>&</span>spice</span>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn btn-ghost"
+        onclick="document.querySelector('.reviews-section')?.scrollIntoView({behavior:'smooth'})">Reviews</button>
+      <button class="nav-btn btn-ghost" onclick="openInfo()">Info</button>
+      <button class="nav-btn btn-primary" onclick="toggleCart()">
+        Cart
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-breadcrumb">
+      <span>Home</span><span class="sep">/</span>
+      <span>Restaurants</span><span class="sep">/</span>
+      <span style="color:var(--text2)">stev &amp; Spice</span>
+    </div>
+    <div class="hero-actions">
+      <div class="action-btn" id="shareBtn" onclick="shareRestaurant()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+      </div>
+      <div class="action-btn" id="likeBtn" onclick="toggleLike()">
+        <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tags">
+        <span class="hero-tag tag-open">Open Now</span>
+        <span class="hero-tag tag-cuisine">Kumasi Region</span>
+        <span class="hero-tag tag-cuisine">Ejisu-kubease</span>
+        <span class="hero-tag tag-featured">Top Rated</span>
+      </div>
+      <h1 class="hero-title">stev <em>&amp;</em> Spice</h1>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <div class="rating-stars">
+            <svg class="star" viewBox="0 0 24 24">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star" viewBox="0 0 24 24">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star" viewBox="0 0 24 24">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star" viewBox="0 0 24 24">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star" viewBox="0 0 24 24" style="color:var(--gold);fill:none;stroke:var(--gold);stroke-width:2">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <strong>4.3</strong><span>(2.1k reviews)</span>
+        </div>
+        <div class="hero-meta-divider"></div>
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <strong>28-35 min</strong>
+        </div>
+        <div class="hero-meta-divider"></div>
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23" />
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+          <strong>Free delivery</strong><span>above $25</span>
+        </div>
+        <div class="hero-meta-divider"></div>
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <strong>1.2 km away</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="info-strip-item">
+      <div class="info-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+      </div>
+      <div>
+        <div class="info-label">Avg Cost</div>
+        <div class="info-value">$18 <span>for two</span></div>
+      </div>
+    </div>
+    <div class="info-strip-item">
+      <div class="info-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      </div>
+      <div>
+        <div class="info-label">Delivery Charge</div>
+        <div class="info-value">$2.50 <span>standard</span></div>
+      </div>
+    </div>
+    <div class="info-strip-item">
+      <div class="info-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+          <line x1="1" y1="10" x2="23" y2="10" />
+        </svg>
+      </div>
+      <div>
+        <div class="info-label">Min Order</div>
+        <div class="info-value">$10</div>
+      </div>
+    </div>
+    <div class="info-strip-item">
+      <div class="info-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+      </div>
+      <div>
+        <div class="info-label">Hours Today</div>
+        <div class="info-value" style="color:var(--green)">10:00 AM - 11:30 PM</div>
+      </div>
+    </div>
+    <div class="info-strip-item" style="margin-left:auto;border-right:none;">
+      <div class="info-icon" style="background:rgba(245,166,35,0.12)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold)">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+      </div>
+      <div>
+        <div class="info-label">Rating</div>
+        <div class="info-value" style="color:var(--gold)">4.3 <span>/ 5.0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-layout">
+
+    <!-- LEFT: MENU NAV -->
+    <aside class="menu-nav">
+      <div class="menu-nav-title">Menu Categories</div>
+      <ul class="menu-nav-list" id="menuNavList">
+        <li class="menu-nav-item active" data-section="bestsellers" onclick="scrollToSection('bestsellers',this)">
+          Bestsellers <span class="count">6</span>
+        </li>
+        <li class="menu-nav-item" data-section="starters" onclick="scrollToSection('starters',this)">
+          Starters <span class="count">8</span>
+        </li>
+        <li class="menu-nav-item" data-section="mains" onclick="scrollToSection('mains',this)">
+          Main Course <span class="count">10</span>
+        </li>
+        <li class="menu-nav-item" data-section="breads" onclick="scrollToSection('breads',this)">
+          Breads &amp; Rice <span class="count">7</span>
+        </li>
+        <li class="menu-nav-item" data-section="desserts" onclick="scrollToSection('desserts',this)">
+          Desserts <span class="count">5</span>
+        </li>
+        <li class="menu-nav-item" data-section="drinks" onclick="scrollToSection('drinks',this)">
+          Drinks <span class="count">9</span>
+        </li>
+      </ul>
+      <div class="nav-divider"></div>
+      <div class="promo-card">
+        <div class="promo-card-title">Limited Offer</div>
+        <div class="promo-card-text">Get 20% off on your first order from stev &amp; Spice today!</div>
+        <div class="promo-code" onclick="copyPromo(this)">stev20</div>
+      </div>
+    </aside>
+
+    <!-- CENTER: MENU -->
+    <main class="menu-content">
+
+      <!-- TABS -->
+      <div class="content-tabs" id="contentTabs">
+        <div class="content-tab active" onclick="switchTab('menu',this)">Menu</div>
+        <div class="content-tab" onclick="switchTab('reviews',this)">Reviews</div>
+        <div class="content-tab" onclick="switchTab('photos',this)">Photos</div>
+        <div class="content-tab" onclick="switchTab('info',this)">Info</div>
+      </div>
+
+      <!-- MENU TAB -->
+      <div id="tabMenu">
+        <!-- Search + Filter -->
+        <div style="margin-top:28px;">
+          <div class="menu-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search dishes from stev &amp; Spice..."
+              oninput="filterMenu()" />
+          </div>
+          <div class="diet-filters">
+            <button class="diet-pill active" onclick="setFilter('all',this)">All</button>
+            <button class="diet-pill" onclick="setFilter('veg',this)">Pure Veg</button>
+            <button class="diet-pill" onclick="setFilter('non-veg',this)">Non-Veg</button>
+            <button class="diet-pill" onclick="setFilter('bestseller',this)">Bestsellers</button>
+            <button class="diet-pill" onclick="setFilter('new',this)">New Arrivals</button>
+          </div>
+        </div>
+
+        <!-- SECTIONS -->
+        <div id="menuSections"></div>
+      </div>
+
+      <!-- REVIEWS TAB -->
+      <div id="tabReviews" style="display:none;">
+        <div class="reviews-section">
+          <div class="section-header">
+            <div class="section-title">Customer Reviews</div>
+          </div>
+          <div
+            style="display:flex;align-items:center;gap:32px;padding:24px;background:var(--surface);border-radius:var(--radius);margin-bottom:28px;border:1px solid var(--border);">
+            <div style="text-align:center;">
+              <div
+                style="font-family:'Playfair Display',serif;font-size:56px;font-weight:900;color:var(--text);line-height:1;">
+                4.3</div>
+              <div class="rating-stars" style="justify-content:center;margin:8px 0;">
+                <svg class="star" viewBox="0 0 24 24" style="width:16px;height:16px;">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <svg class="star" viewBox="0 0 24 24" style="width:16px;height:16px;">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <svg class="star" viewBox="0 0 24 24" style="width:16px;height:16px;">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <svg class="star" viewBox="0 0 24 24" style="width:16px;height:16px;">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <svg class="star" viewBox="0 0 24 24"
+                  style="width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:2">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </div>
+              <div style="font-size:12px;color:var(--text3);">2,143 ratings</div>
+            </div>
+            <div style="flex:1;">
+              <div id="ratingBars"></div>
+            </div>
+          </div>
+          <div class="reviews-grid" id="reviewsGrid"></div>
+        </div>
+      </div>
+
+      <!-- PHOTOS TAB -->
+      <div id="tabPhotos" style="display:none;">
+        <div style="padding:32px 0;">
+          <div class="section-title" style="margin-bottom:24px;">Photos</div>
+          <div id="photosGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;"></div>
+        </div>
+      </div>
+
+      <!-- INFO TAB -->
+      <div id="tabInfo" style="display:none;">
+        <div class="info-section">
+          <div class="section-title" style="margin-bottom:24px;">Restaurant Info</div>
+          <div class="info-grid" id="infoGrid"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT: CART -->
+    <aside class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <div class="cart-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="width:22px;height:22px;color:var(--brand)">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          Your Order
+        </div>
+        <div class="cart-subtitle">Review items before checkout</div>
+        <div class="cart-restaurant">Stev &amp; Spice</div>
+      </div>
+      <div class="cart-body" id="cartBody">
+        <div class="cart-empty" id="cartEmpty">
+          <div class="cart-empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+          </div>
+          <div class="cart-empty-title">Your cart is empty</div>
+          <div class="cart-empty-sub">Add items from the menu to get started</div>
+        </div>
+        <div id="cartItems"></div>
+        <div class="promo-input-wrap" id="promoWrap" style="display:none;" onclick="applyPromo()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+            <line x1="1" y1="10" x2="23" y2="10" />
+          </svg>
+          <span id="promoText">Apply promo code</span>
+        </div>
+        <div id="billSummary" style="display:none;"></div>
+      </div>
+      <div class="cart-footer">
+        <button class="checkout-btn" id="checkoutBtn" disabled onclick="placeOrder()">
+          <span class="checkout-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+              <polyline points="9 11 12 14 22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            Place Order
+          </span>
+          <span class="checkout-total" id="checkoutTotal">$0.00</span>
+          <svg class="checkout-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            style="width:18px;height:18px;">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container"></div>
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <h2>Order Placed!</h2>
+      <p>Your food is being prepared. Estimated delivery time is <strong style="color:var(--brand-light)">28-35
+          minutes</strong>.</p>
+      <div class="modal-order-id" id="orderIdDisplay">STVE-00000</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">Track My Order</button>
+    </div>
+  </div>
+
+  <script>
+    // ── DATA ──
+    const menuData = {
+      bestsellers: {
+        label: "Bestsellers",
+        icon: `<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+        items: [
+          { id: 1, name: "Butter Chicken", desc: "Tender chicken in a velvety tomato-cream sauce, slow-cooked with aromatic spices and finished with fresh cream.", price: 16.99, rating: 4.8, ratingCount: 1240, time: 25, type: "non-veg", badge: "bestseller", img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&q=80" },
+          { id: 2, name: "Dal Makhani", desc: "Black lentils slow-cooked overnight in a rich buttery tomato gravy. A signature dish done right.", price: 12.49, rating: 4.7, ratingCount: 890, time: 20, type: "veg", badge: "bestseller", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=200&q=80" },
+          { id: 3, name: "Chicken Biryani", desc: "Fragrant basmati rice layered with spiced chicken, fried onions, and saffron. Served with raita.", price: 18.99, rating: 4.9, ratingCount: 2100, time: 30, type: "non-veg", badge: "bestseller", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&q=80" },
+          { id: 4, name: "Paneer Tikka Masala", desc: "Char-grilled cottage cheese cubes simmered in a bold, tangy masala curry. A vegetarian icon.", price: 14.99, rating: 4.6, ratingCount: 760, time: 22, type: "veg", badge: "bestseller", img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=200&q=80" },
+          { id: 5, name: "Seekh Kebab", desc: "Hand-minced spiced lamb skewers grilled over charcoal. Served with mint chutney.", price: 13.49, rating: 4.7, ratingCount: 540, time: 18, type: "non-veg", badge: "hot", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=200&q=80" },
+          { id: 6, name: "Mango Lassi", desc: "Thick, creamy yogurt blended with fresh Alphonso mango pulp. Naturally sweet and cooling.", price: 5.99, rating: 4.8, ratingCount: 1560, time: 5, type: "veg", badge: "bestseller", img: "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=200&q=80" }
+        ]
+      },
+      starters: {
+        label: "Starters",
+        icon: `<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>`,
+        items: [
+          { id: 7, name: "Chicken 65", desc: "Deep-fried crispy chicken tossed in spicy curry leaves and chilli paste. A South Indian classic.", price: 11.99, rating: 4.5, ratingCount: 430, time: 15, type: "non-veg", badge: "hot", img: "https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=200&q=80" },
+          { id: 8, name: "Paneer Tikka", desc: "Marinated cottage cheese cubes grilled in a tandoor. Served with green chutney and onion rings.", price: 10.99, rating: 4.6, ratingCount: 620, time: 18, type: "veg", badge: "bestseller", img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=200&q=80" },
+          { id: 9, name: "Samosa (2 pcs)", desc: "Golden crispy pastry shells filled with spiced potato and peas. Served with tamarind chutney.", price: 5.49, rating: 4.4, ratingCount: 290, time: 10, type: "veg", badge: "new", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200&q=80" },
+          { id: 10, name: "Mutton Seekh Kebab", desc: "Juicy minced mutton kebabs with ginger-garlic and whole spices, grilled to perfection.", price: 14.99, rating: 4.8, ratingCount: 380, time: 20, type: "non-veg", badge: "hot", img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=200&q=80" }
+        ]
+      },
+      mains: {
+        label: "Main Course",
+        icon: `<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="var(--brand-light)" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>`,
+        items: [
+          { id: 11, name: "Rogan Josh", desc: "Slow-braised lamb shanks in a Kashmiri spice blend with yogurt gravy. Rich and deeply aromatic.", price: 19.99, rating: 4.8, ratingCount: 480, time: 35, type: "non-veg", badge: "bestseller", img: "https://images.unsplash.com/photo-1574653853027-5382a3d23a15?w=200&q=80" },
+          { id: 12, name: "Palak Paneer", desc: "Fresh cottage cheese cubes in a silky spinach gravy tempered with garlic and cumin.", price: 13.99, rating: 4.6, ratingCount: 540, time: 22, type: "veg", badge: null, img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=200&q=80" },
+          { id: 13, name: "Chicken Chettinad", desc: "A fiery South Indian classic with black pepper, star anise, and freshly ground masalas.", price: 17.49, rating: 4.7, ratingCount: 310, time: 30, type: "non-veg", badge: "hot", img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&q=80" },
+          { id: 14, name: "Veg Dum Biryani", desc: "Seasonal vegetables and basmati rice slow-cooked under a sealed dough lid with fragrant spices.", price: 15.99, rating: 4.5, ratingCount: 220, time: 35, type: "veg", badge: "new", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&q=80" }
+        ]
+      },
+      breads: {
+        label: "Breads & Rice",
+        icon: `<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#DEB887" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>`,
+        items: [
+          { id: 15, name: "Garlic Naan", desc: "Leavened flatbread baked in a tandoor, brushed with garlic butter and fresh coriander.", price: 3.49, rating: 4.7, ratingCount: 890, time: 10, type: "veg", badge: "bestseller", img: "data:image/jpeg;base64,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" },
+          { id: 16, name: "Paratha Basket (4 pcs)", desc: "Assorted whole wheat flatbreads with ghee. Includes plain, stuffed aloo, and laccha paratha.", price: 6.99, rating: 4.5, ratingCount: 340, time: 12, type: "veg", badge: null, img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200&q=80" },
+          { id: 17, name: "Jeera Rice", desc: "Long-grain basmati rice tempered with cumin, ghee, and whole spices. The perfect companion.", price: 5.99, rating: 4.4, ratingCount: 210, time: 15, type: "veg", badge: null, img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=200&q=80" }
+        ]
+      },
+      desserts: {
+        label: "Desserts",
+        icon: `<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7H3a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/><path d="M3 14v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg>`,
+        items: [
+          { id: 18, name: "Gulab Jamun (4 pcs)", desc: "Soft milk-solid dumplings soaked in cardamom and rose water syrup. Served warm.", price: 6.49, rating: 4.9, ratingCount: 760, time: 8, type: "veg", badge: "bestseller", img: "https://images.unsplash.com/photo-1547592180-85f173990554?w=200&q=80" },
+          { id: 19, name: "Kulfi", desc: "Traditional dense frozen dessert with pistachios, saffron, and cardamom. Served on a stick.", price: 5.99, rating: 4.7, ratingCount: 430, time: 5, type: "veg", badge: null, img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=200&q=80" },
+          { id: 20, name: "Kheer", desc: "Slow-cooked rice pudding with full-fat milk, cardamom, and topped with crushed dry fruits.", price: 5.49, rating: 4.6, ratingCount: 290, time: 5, type: "veg", badge: "new", img: "https://images.unsplash.com/photo-1547592180-85f173990554?w=200&q=80" }
+        ]
+      },
+      drinks: {
+        label: "Drinks",
+        icon: `<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#64C8FF" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`,
+        items: [
+          { id: 21, name: "Mango Lassi", desc: "Thick creamy yogurt blended with Alphonso mango pulp. Naturally sweet and cooling.", price: 5.99, rating: 4.8, ratingCount: 1560, time: 5, type: "veg", badge: "bestseller", img: "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=200&q=80" },
+          { id: 22, name: "Masala Chai", desc: "Freshly brewed spiced tea with ginger, cardamom, cinnamon, and black pepper.", price: 3.49, rating: 4.7, ratingCount: 920, time: 8, type: "veg", badge: null, img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=200&q=80" },
+          { id: 23, name: "Rose Sharbat", desc: "A refreshing rose-infused cooler with basil seeds and a hint of lemon.", price: 4.49, rating: 4.5, ratingCount: 310, time: 5, type: "veg", badge: "new", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=200&q=80" }
+        ]
+      }
+    };
+
+    const reviewsData = [
+      { name: "Priya S.", color: "#E8470A", rating: 5, date: "3 days ago", text: "Absolutely incredible butter chicken! The sauce was velvety and the chicken was so tender. Best Indian food I've had outside of India. Delivery was fast too.", likes: 24 },
+      { name: "James H.", color: "#7C3AED", rating: 4, date: "1 week ago", text: "Loved the biryani — fragrant, well-spiced, generous portion. The naan was fresh and pillowy. Knocked one star because the raita could've been creamier.", likes: 18 },
+      { name: "Aisha K.", color: "#059669", rating: 5, date: "2 weeks ago", text: "Dal Makhani hit different at 11pm. Rich, buttery, everything I needed. Packaging was excellent and everything arrived at the right temperature.", likes: 31 },
+      { name: "Marco L.", color: "#D97706", rating: 5, date: "2 weeks ago", text: "The seekh kebabs were charred perfectly and the mint chutney was vibrant and fresh. Will be ordering this weekly without question.", likes: 14 },
+      { name: "Sarah T.", color: "#DC2626", rating: 4, date: "3 weeks ago", text: "Paneer Tikka Masala was phenomenal — bold, slightly smoky, and the paneer was fresh. Knocked a star only because delivery was 10 mins late.", likes: 9 },
+      { name: "Rohan G.", color: "#0891B2", rating: 5, date: "1 month ago", text: "Gulab Jamun is the best I've tasted outside home. They arrive warm and perfectly syruped. Please never remove this from the menu!", likes: 42 }
+    ];
+
+    // ── STATE ──
+    let cart = JSON.parse(localStorage.getItem('rCart') || '[]');
+    let currentFilter = 'all';
+    let promoApplied = false;
+
+    // ── INIT ──
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      renderCart();
+      renderReviews();
+      renderPhotos();
+      renderInfo();
+    });
+
+    // ── MENU RENDER ──
+    function renderMenu() {
+      const container = document.getElementById('menuSections');
+      container.innerHTML = '';
+      const query = (document.getElementById('searchInput')?.value || '').toLowerCase();
+
+      Object.entries(menuData).forEach(([key, section]) => {
+        let items = section.items.filter(item => {
+          const matchSearch = !query || item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+          const matchFilter = currentFilter === 'all' ||
+            (currentFilter === 'veg' && item.type === 'veg') ||
+            (currentFilter === 'non-veg' && item.type === 'non-veg') ||
+            (currentFilter === 'bestseller' && item.badge === 'bestseller') ||
+            (currentFilter === 'new' && item.badge === 'new');
+          return matchSearch && matchFilter;
+        });
+        if (!items.length) return;
+
+        const sec = document.createElement('div');
+        sec.className = 'menu-section';
+        sec.id = `section-${key}`;
+        sec.innerHTML = `
+      <div class="menu-section-title">${section.icon} ${section.label} <span style="font-size:13px;font-weight:400;color:var(--text3);font-family:'Satoshi',sans-serif;">(${items.length})</span></div>
+      ${items.map(item => renderFoodItem(item)).join('')}
+    `;
+        container.appendChild(sec);
+      });
+    }
+
+    function renderFoodItem(item) {
+      const cartItem = cart.find(c => c.id === item.id);
+      const qty = cartItem ? cartItem.qty : 0;
+      const badgeHtml = item.badge ? `<span class="food-badge badge-${item.badge}">${item.badge}</span>` : '';
+      const btnHtml = qty === 0
+        ? `<button class="food-add-btn" onclick="addToCart(${item.id})">+ Add</button>`
+        : `<div class="food-qty-controls"><button class="qty-btn" onclick="decreaseCart(${item.id})">-</button><span class="qty-num">${qty}</span><button class="qty-btn" onclick="addToCart(${item.id})">+</button></div>`;
+
+      return `
+    <div class="food-item" id="food-${item.id}">
+      <div class="food-info">
+        <div class="food-name-row">
+          <div class="veg-dot ${item.type}"></div>
+          <span class="food-name">${item.name}</span>
+          ${badgeHtml}
+        </div>
+        <div class="food-desc">${item.desc}</div>
+        <div class="food-meta">
+          <span class="food-price">$${item.price.toFixed(2)}</span>
+          <span class="food-rating">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            ${item.rating} (${item.ratingCount.toLocaleString()})
+          </span>
+          <span class="food-time">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            ${item.time} min
+          </span>
+        </div>
+      </div>
+      <div class="food-img-wrap">
+        <img class="food-img" src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.style.background='var(--surface2)'"/>
+        ${btnHtml}
+      </div>
+    </div>
+  `;
+    }
+
+    // ── CART LOGIC ──
+    function findItem(id) {
+      for (const s of Object.values(menuData))
+        for (const i of s.items) if (i.id === id) return i;
+      return null;
+    }
+    function addToCart(id) {
+      const item = findItem(id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ id, name: item.name, price: item.price, qty: 1, type: item.type });
+      saveCart();
+      refreshFoodItem(id);
+      renderCart();
+      showToast(`${item.name} added to cart`);
+    }
+    function decreaseCart(id) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty--;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      refreshFoodItem(id);
+      renderCart();
+    }
+    function saveCart() { localStorage.setItem('rCart', JSON.stringify(cart)); }
+    function refreshFoodItem(id) {
+      const el = document.getElementById(`food-${id}`);
+      if (!el) return;
+      const item = findItem(id);
+      const cartItem = cart.find(c => c.id === id);
+      const qty = cartItem ? cartItem.qty : 0;
+      const wrap = el.querySelector('.food-img-wrap');
+      const existing = wrap.querySelector('.food-add-btn, .food-qty-controls');
+      if (existing) existing.remove();
+      const newEl = document.createElement('div');
+      newEl.innerHTML = qty === 0
+        ? `<button class="food-add-btn" onclick="addToCart(${id})">+ Add</button>`
+        : `<div class="food-qty-controls"><button class="qty-btn" onclick="decreaseCart(${id})">-</button><span class="qty-num">${qty}</span><button class="qty-btn" onclick="addToCart(${id})">+</button></div>`;
+      wrap.appendChild(newEl.firstChild);
+    }
+    function renderCart() {
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartBadge').textContent = count;
+
+      const empty = document.getElementById('cartEmpty');
+      const itemsEl = document.getElementById('cartItems');
+      const promoWrap = document.getElementById('promoWrap');
+      const billEl = document.getElementById('billSummary');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const checkoutTotal = document.getElementById('checkoutTotal');
+
+      if (cart.length === 0) {
+        empty.style.display = 'flex';
+        itemsEl.innerHTML = '';
+        promoWrap.style.display = 'none';
+        billEl.style.display = 'none';
+        checkoutBtn.disabled = true;
+        checkoutTotal.textContent = '$0.00';
+        return;
+      }
+      empty.style.display = 'none';
+      promoWrap.style.display = 'flex';
+
+      itemsEl.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-dot ${item.type}"></div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">$${item.price.toFixed(2)} each</div>
+      </div>
+      <div class="cart-item-controls">
+        <button class="cart-qty-btn" onclick="decreaseCart(${item.id})">-</button>
+        <span class="cart-qty-num">${item.qty}</span>
+        <button class="cart-qty-btn" onclick="addToCart(${item.id})">+</button>
+      </div>
+      <div class="cart-item-total">$${(item.price * item.qty).toFixed(2)}</div>
+    </div>
+  `).join('');
+
+      const delivery = total >= 25 ? 0 : 2.50;
+      const service = parseFloat((total * 0.05).toFixed(2));
+      const discount = promoApplied ? parseFloat((total * 0.2).toFixed(2)) : 0;
+      const grand = parseFloat((total + delivery + service - discount).toFixed(2));
+
+      billEl.style.display = 'block';
+      billEl.innerHTML = `
+    <div class="bill-summary">
+      <div class="bill-title">Bill Details</div>
+      <div class="bill-row"><span>Item Total</span><span>$${total.toFixed(2)}</span></div>
+      <div class="bill-row"><span>Delivery Fee</span><span>${delivery === 0 ? '<span style="color:var(--green)">FREE</span>' : '$' + delivery.toFixed(2)}</span></div>
+      <div class="bill-row"><span>Service Fee</span><span>$${service.toFixed(2)}</span></div>
+      ${discount > 0 ? `<div class="bill-row savings"><span>Promo stev20</span><span>$${discount.toFixed(2)}</span></div>` : ''}
+      <div class="bill-row total"><span>Total</span><span>$${grand.toFixed(2)}</span></div>
+    </div>
+  `;
+      checkoutBtn.disabled = false;
+      checkoutTotal.textContent = `$${grand.toFixed(2)}`;
+    }
+
+    // ── ACTIONS ──
+    function filterMenu() { renderMenu(); }
+    function setFilter(f, el) {
+      currentFilter = f;
+      document.querySelectorAll('.diet-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderMenu();
+    }
+    function scrollToSection(id, el) {
+      document.querySelectorAll('.menu-nav-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+      const sec = document.getElementById(`section-${id}`);
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function switchTab(tab, el) {
+      document.querySelectorAll('.content-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      ['tabMenu', 'tabReviews', 'tabPhotos', 'tabInfo'].forEach(id => document.getElementById(id).style.display = 'none');
+      const map = { menu: 'tabMenu', reviews: 'tabReviews', photos: 'tabPhotos', info: 'tabInfo' };
+      document.getElementById(map[tab]).style.display = 'block';
+    }
+    function toggleCart() {
+      document.getElementById('cartSidebar').classList.toggle('open');
+    }
+    function toggleLike() {
+      const btn = document.getElementById('likeBtn');
+      btn.classList.toggle('liked');
+      showToast(btn.classList.contains('liked') ? 'Added to favourites' : 'Removed from favourites');
+    }
+    function shareRestaurant() { showToast('Link copied to clipboard!'); }
+    function applyPromo() {
+      if (promoApplied) return;
+      promoApplied = true;
+      document.getElementById('promoText').textContent = 'EMBER20 applied (20% off)';
+      document.getElementById('promoWrap').style.borderColor = 'var(--green)';
+      renderCart();
+      showToast('Promo EMBER20 applied!');
+    }
+    function copyPromo(el) {
+      navigator.clipboard?.writeText('EMBER20').catch(() => { });
+      showToast('Promo code copied!');
+    }
+    function openInfo() {
+      document.querySelectorAll('.content-tab').forEach((t, i) => t.classList.toggle('active', i === 3));
+      ['tabMenu', 'tabReviews', 'tabPhotos', 'tabInfo'].forEach(id => document.getElementById(id).style.display = 'none');
+      document.getElementById('tabInfo').style.display = 'block';
+    }
+    function placeOrder() {
+      const id = 'EMB-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      document.getElementById('orderIdDisplay').textContent = id;
+      const pb = document.getElementById('progressBar');
+      pb.style.animation = 'none'; pb.offsetHeight;
+      pb.style.animation = 'progress 3s ease forwards';
+      document.getElementById('orderModal').classList.add('open');
+      cart = []; saveCart(); renderCart(); renderMenu();
+    }
+    function closeModal() { document.getElementById('orderModal').classList.remove('open'); }
+
+    // ── REVIEWS RENDER ──
+    function renderReviews() {
+      const grid = document.getElementById('reviewsGrid');
+      grid.innerHTML = reviewsData.map(r => `
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar" style="background:${r.color};">${r.name[0]}</div>
+        <div>
+          <div class="review-author">${r.name}</div>
+          <div class="review-date">${r.date}</div>
+        </div>
+      </div>
+      <div class="review-stars">${Array.from({ length: 5 }, (_, i) =>
+        `<svg style="width:13px;height:13px;${i < r.rating ? 'color:var(--gold);fill:var(--gold)' : 'fill:none;stroke:var(--text3);stroke-width:2;color:var(--text3)'}" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+      ).join('')}</div>
+      <div class="review-text">${r.text}</div>
+      <div class="review-liked">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+        Helpful (${r.likes})
+      </div>
+    </div>
+  `).join('');
+
+      const bars = document.getElementById('ratingBars');
+      const dist = [40, 35, 15, 7, 3];
+      bars.innerHTML = [5, 4, 3, 2, 1].map((stars, i) => `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <span style="font-size:12px;color:var(--text3);min-width:12px;">${stars}</span>
+      <svg style="width:12px;height:12px;color:var(--gold);fill:var(--gold);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <div style="flex:1;height:6px;background:var(--surface2);border-radius:100px;overflow:hidden;">
+        <div style="height:100%;width:${dist[i]}%;background:${stars >= 4 ? 'var(--gold)' : 'var(--text3)'};border-radius:100px;"></div>
+      </div>
+      <span style="font-size:12px;color:var(--text3);min-width:28px;">${dist[i]}%</span>
+    </div>
+  `).join('');
+    }
+
+    // ── PHOTOS RENDER ──
+    function renderPhotos() {
+      const imgs = [
+        'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80',
+        'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80',
+        'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80',
+        'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80',
+        'https://images.unsplash.com/photo-1574653853027-5382a3d23a15?w=400&q=80',
+        'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&q=80',
+        'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80',
+        'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=80',
+        'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80'
+      ];
+      document.getElementById('photosGrid').innerHTML = imgs.map(src => `
+    <div style="aspect-ratio:1;border-radius:12px;overflow:hidden;cursor:pointer;">
+      <img src="${src}" style="width:100%;height:100%;object-fit:cover;transition:transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" loading="lazy"/>
+    </div>
+  `).join('');
+    }
+
+    // ── INFO RENDER ──
+    function renderInfo() {
+      document.getElementById('infoGrid').innerHTML = `
+    <div class="info-card">
+      <div class="info-card-title">Opening Hours</div>
+      ${[['Monday', '10:00 AM - 11:00 PM'], ['Tuesday', '10:00 AM - 11:00 PM'], ['Wednesday', '10:00 AM - 11:00 PM'], ['Thursday', '10:00 AM - 11:30 PM'], ['Friday', '10:00 AM - 12:00 AM'], ['Saturday', '9:00 AM - 12:00 AM'], ['Sunday', '9:00 AM - 11:00 PM']].map((d, i) => `
+        <div class="hours-row${i === 5 ? '' : i === 4 ? ' today' : ''}">
+          <span class="hours-day">${d[0]}</span>
+          <span class="hours-time">${d[1]}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="info-card">
+        <div class="info-card-title">Location</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.6;">42 Spice Alley, Food District<br/>zongo, Kubease 10001</div>
+        <div style="margin-top:12px;height:100px;background:var(--surface2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:13px;">
+          Map Placeholder
+          not far from Ejisu
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">Amenities</div>
+        <div class="amenity-list">
+          <span class="amenity">Dine In</span>
+          <span class="amenity">Takeaway</span>
+          <span class="amenity">Delivery</span>
+          <span class="amenity">Outdoor Seating</span>
+          <span class="amenity">WiFi</span>
+          <span class="amenity">Card Accepted</span>
+          <span class="amenity">Pet Friendly</span>
+          <span class="amenity">Valet Parking</span>
+        </div>
+      </div>
+    </div>
+  `;
+    }
+
+    // ── TOAST ──
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'toast success';
+      t.innerHTML = `<span class="toast-dot"></span>${msg}`;
+      c.appendChild(t);
+      setTimeout(() => t.remove(), 2800);
+    }
+  </script>
+</body>
+
+</html>
